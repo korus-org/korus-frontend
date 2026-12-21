@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-ssr
+coverage
+.vercel
+package-lock.json
+.github
+AGENTS.md
+CLAUDE.md
+CONTRIBUTING.md
