@@ -47,6 +47,16 @@ npm run dev
 
 브라우저에서 `http://localhost:5173`으로 접속합니다.
 
+## 백엔드 API 연동
+
+[korus-backend](https://github.com/korus-org/korus-backend)의 API는 `src/lib/api.ts`의 `apiClient`로 호출합니다. 지금 부를 수 있는 API와 요청·응답 형식은 백엔드 서버를 켜고 <http://localhost:8000/docs>에서 확인하세요.
+
+- **화면 주소**: 백엔드는 `http://localhost:5173`에서 연 화면만 허용합니다(CORS). `5174` 포트나 `127.0.0.1`로 열면 콘솔에 `blocked by CORS policy`가 나옵니다. 다른 주소가 필요하면 백엔드의 `CORS_ALLOW_ORIGINS`에 추가해야 합니다.
+- **JSON 키**: 요청과 응답 모두 `snake_case`를 씁니다(예: `needs_confirmation`).
+- **사진·파일 업로드**: `FormData`로 보내고 `Content-Type`은 직접 정하지 않습니다. axios가 데이터에 맞는 값을 넣습니다. `application/json`으로 정하면 파일이 전송되지 않아 422 오류가 납니다.
+- **로그인**: 아직 만들지 않았습니다. 쿠키 방식으로 만들면 `axios.create`에 `withCredentials: true`를 넣어야 쿠키가 전송됩니다.
+- **오류**: 오류 내용은 응답의 `detail`에 있습니다. 보통 문장이지만, 요청 형식이 틀린 422에서는 배열입니다. 응답 헤더 `X-Request-ID`의 값을 백엔드 담당자에게 알려 주면 서버 로그에서 바로 찾을 수 있습니다.
+
 ## 주요 스크립트
 
 | 명령어                 | 설명                                            |
@@ -65,7 +75,8 @@ npm run dev
 ```text
 src/
 ├── lib/
-│   └── api.ts         # Axios 인스턴스(VITE_API_BASE_URL) 및 QueryClient 설정
+│   ├── api.ts         # Axios 인스턴스(VITE_API_BASE_URL) 및 QueryClient 설정
+│   └── api.test.ts    # 요청 데이터 형식 테스트
 ├── pages/
 │   └── HomePage.tsx   # 기본 홈 라우트 컴포넌트
 ├── test/
