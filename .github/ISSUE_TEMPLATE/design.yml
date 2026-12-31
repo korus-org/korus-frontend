@@ -1,0 +1,46 @@
+name: "🎨 디자인 수정"
+description: "화면의 레이아웃, 색상, 간격, 글꼴 등 보이는 모습을 고칩니다."
+title: "design: "
+labels: ["design"]
+body:
+  - type: textarea
+    id: target
+    attributes:
+      label: "대상 화면"
+      description: "어떤 페이지나 컴포넌트를 고치나요?"
+      placeholder: "예) 챗봇 페이지의 메시지 입력창"
+    validations:
+      required: true
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: "수정 이유"
+      description: "지금 화면에 어떤 문제가 있나요? 현재 화면 스크린샷이 있으면 첨부해 주세요."
+      placeholder: "예) 모바일에서 전송 버튼이 입력창과 겹쳐 보입니다."
+    validations:
+      required: true
+
+  - type: textarea
+    id: todo
+    attributes:
+      label: "수정 내용 및 작업 목록"
+      description: "어떻게 바꿀지 체크리스트로 적어 주세요."
+      value: |
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "완료 조건"
+      description: "무엇이 되면 이 이슈를 닫을 수 있나요?"
+      placeholder: |
+        - 데스크톱과 모바일에서 시안과 같게 보인다
+
+  - type: textarea
+    id: references
+    attributes:
+      label: "시안 및 참고 자료"
+      description: "Figma 링크, 시안 이미지, 관련 이슈 등을 적어 주세요."
