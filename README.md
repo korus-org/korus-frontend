@@ -101,3 +101,11 @@ src/
 ## 협업 규칙
 
 이슈, 브랜치, 커밋, PR 컨벤션은 [CONTRIBUTING.md](./CONTRIBUTING.md)를 참고해 주세요.
+
+## Vercel 배포 알림
+
+Vercel GitHub 연동의 `repository_dispatch` 이벤트를 받아 `korus-frontend` 프로젝트의 `production` 환경, `main` 브랜치 배포만 Discord에 알립니다. 성공은 `vercel.deployment.success` 하나만 사용하고 실패는 `vercel.deployment.error`와 `vercel.deployment.failed`를 받습니다. 이 이벤트들은 서로 다른 상태이므로 같은 배포에 실패 알림이 둘 다 도착할 가능성은 있으며, 재전달이나 Actions 재실행도 중복을 일으킬 수 있습니다.
+
+저장소의 Actions secret `DEPLOY_DISCORD_WEBHOOK_URL`에 Discord 웹훅을 등록해야 합니다. GitHub는 기본 브랜치의 워크플로만 `repository_dispatch`로 실행하므로 작업 PR을 `develop`에 반영한 후 릴리스 PR로 `main`에 반영해야 동작합니다. 릴리스 자체의 이벤트는 워크플로가 기본 브랜치에 반영되는 시점과 이벤트 발생 시점에 따라 수신되지 않을 수 있으며, 이전 이벤트는 소급하지 않습니다. 다음 실제 main 배포 후 Actions 실행과 Discord 수신을 확인하세요. Vercel Git 연동이 이벤트를 보내지 않거나 Git 정보가 없는 배포는 이 알림 대상이 아닙니다.
+
+수동 promotion, 롤백, Git 브랜치 정보가 없는 배포는 알림이 보장되지 않습니다. GitHub Actions 실행 기록이 없으면 Vercel 연동의 dispatch 전달과 payload의 프로젝트·환경·브랜치를 확인하세요. 배포 상태와 Discord 수신은 서로 독립적이며 알림 실패는 Actions 실행에서 오류로 표시됩니다.
