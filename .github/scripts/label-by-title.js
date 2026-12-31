@@ -6,6 +6,7 @@
 const LABEL_BY_TYPE = {
   feat: 'feature',
   fix: 'bug',
+  design: 'design',
   refactor: 'refactor',
   docs: 'docs',
   ci: 'ci',

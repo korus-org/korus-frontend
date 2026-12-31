@@ -9,6 +9,10 @@
 - 배포된 서비스의 장애나 보안 문제처럼 급한 수정만 핫픽스로 처리한다. 핫픽스인지 분명하지 않으면 사용자에게 묻는다. 이슈에 `hotfix` 라벨을 붙이고 최신 `origin/main`에서 `hotfix/<이슈번호>-<설명>` 브랜치를 만든다. `main` 대상 PR에 `Closes #12`를 적고, 승인 없이 CI를 통과하면 **Create a merge commit**을 사용한다.
 - 핫픽스를 병합한 뒤에는 `main`에서 `develop`으로 PR을 열어 **Create a merge commit**으로 합친다.
 
+## 백엔드 API
+
+- 백엔드를 호출하는 코드를 쓰기 전에 README의 [백엔드 API 연동](README.md#백엔드-api-연동)을 읽고 따른다. 요청과 응답의 모양은 추측하지 말고 백엔드 서버의 <http://localhost:8000/docs>에서 확인한다.
+
 ## 작업과 푸시
 
 - 작업을 시작할 때 [CONTRIBUTING.md](CONTRIBUTING.md)를 읽고 브랜치, 이슈, 커밋, PR 규칙을 적용한다.
