@@ -73,12 +73,14 @@ npm run dev
 ## 디렉터리 구조
 
 ```text
+public/
+└── demo.html         # 첫 화면에 표시하는 시연 페이지 (백엔드 미사용)
 src/
 ├── lib/
 │   ├── api.ts         # Axios 인스턴스(VITE_API_BASE_URL) 및 QueryClient 설정
 │   └── api.test.ts    # 요청 데이터 형식 테스트
 ├── pages/
-│   └── HomePage.tsx   # 기본 홈 라우트 컴포넌트
+│   └── HomePage.tsx   # 첫 화면. 지금은 public/demo.html을 표시
 ├── test/
 │   └── setup.ts       # Vitest + jest-dom 테스트 초기화
 ├── App.tsx            # QueryClientProvider 및 라우터 엔트리
@@ -89,6 +91,12 @@ src/
 ```
 
 경로 별칭 `@/`는 `src/` 디렉터리를 가리킵니다(예: `import { apiClient } from '@/lib/api'`).
+
+## 시연 페이지
+
+첫 화면은 실제 화면을 완성할 때까지 `public/demo.html`을 보여 줍니다. 백엔드를 호출하지 않으며 기관, 계정, 규정 문구와 날짜는 모두 예시입니다. `vercel.json`의 `X-Robots-Tag: noindex`로 검색 결과에 나오지 않게 합니다.
+
+실제 화면으로 바꿀 때는 `public/demo.html`과 `HomePage.tsx`의 `iframe`을 지우고, 서비스를 공개할 때 `noindex` 설정도 지웁니다.
 
 ## 협업 규칙
 

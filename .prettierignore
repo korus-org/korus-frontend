@@ -4,6 +4,7 @@ dist-ssr
 coverage
 .vercel
 package-lock.json
+public/demo.html
 .github
 AGENTS.md
 CLAUDE.md
