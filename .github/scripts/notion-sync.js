@@ -173,7 +173,7 @@ function sortPrs(prs) {
 // ---------------------------------------------------------------------------
 
 const TITLE_TYPES = {
-  bug: 'fix', fix: 'fix', feat: 'feat', feature: 'feat', refactor: 'refactor',
+  bug: 'fix', fix: 'fix', feat: 'feat', feature: 'feat', design: 'design', refactor: 'refactor',
   chore: 'chore', docs: 'docs', ci: 'ci', test: 'test',
 };
 

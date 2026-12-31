@@ -8,6 +8,7 @@ GitHub에서 **Issues → New issue**로 들어가 [이슈 양식](.github/ISSUE
 | --- | --- | --- |
 | 버그 | `fix: 채팅 요청이 500으로 실패함` | 재현 방법, 실제 결과, 기대 동작, 발생 환경 |
 | 기능 | `feat: 답변 출처 링크 추가` | 목적, 기능, 완료 조건 |
+| 디자인 | `design: 모바일 입력창 간격 조정` | 대상 화면, 수정 이유, 수정 내용, 시안 |
 | 리팩토링 | `refactor: 검색 로직 분리` | 대상, 개선 이유, 영향 범위 |
 | 일반 작업 | `chore: PR 템플릿 정리` | 작업 목적과 할 일 |
 
@@ -18,7 +19,7 @@ GitHub에서 **Issues → New issue**로 들어가 [이슈 양식](.github/ISSUE
 - 작업마다 별도 브랜치를 사용합니다. 브랜치 이름은 `<type>/<이슈번호>-<짧은-kebab-case-설명>`으로 짓습니다. 예를 들어 이슈 #12는 `feat/12-chat-api`로 작업합니다. 이슈가 없는 작업은 `docs/update-conventions`처럼 번호를 생략합니다.
 - 핫픽스 브랜치만 `hotfix/31-chat-500`처럼 `hotfix/`로 시작합니다. 커밋과 PR 제목의 `type`은 `fix`를 씁니다.
 - 커밋과 PR 제목은 `type: 요약` 또는 `type(scope): 요약` 형식으로 작성합니다. 예를 들어 `fix(api): CORS 허용 도메인 추가`처럼 변경 내용을 구체적으로 적습니다.
-- `type`은 `feat`, `fix`, `refactor`, `docs`, `chore`, `ci`, `test` 중에서 고릅니다. 커밋은 한 가지 목적에 집중합니다.
+- `type`은 `feat`, `fix`, `design`, `refactor`, `docs`, `chore`, `ci`, `test` 중에서 고릅니다. 동작은 그대로 두고 화면의 모습만 바꾸면 `design`을 씁니다. 커밋은 한 가지 목적에 집중합니다.
 
 ## Pull request와 배포
 
