@@ -1,0 +1,32 @@
+﻿name: 프론트엔드 릴리스 알림
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Discord에 main 반영 알림
+        env:
+          WEBHOOK_URL: ${{ secrets.DEPLOY_DISCORD_WEBHOOK_URL }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [[ -z "$WEBHOOK_URL" ]]; then
+            echo "::notice::DEPLOY_DISCORD_WEBHOOK_URL이 없어 알림을 보내지 않습니다."
+            exit 0
+          fi
+
+          subject="$(grep -m 1 -vE '^($|Merge )' <<<"$COMMIT_MESSAGE" || true)"
+          message="$(printf '📦 프론트엔드 main 반영\n커밋: %s %s\n%s' \
+            "${GITHUB_SHA:0:7}" "${subject:0:200}" "$RUN_URL")"
+          payload="$(jq -n --arg content "$message" '{content: $content, allowed_mentions: {parse: []}}')"
+          if ! curl -fsS --max-time 10 -H 'Content-Type: application/json' -d "$payload" "$WEBHOOK_URL" >/dev/null 2>&1; then
+            echo '::warning::Discord 알림 전송에 실패했습니다.'
+          fi

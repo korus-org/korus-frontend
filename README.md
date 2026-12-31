@@ -101,3 +101,7 @@ src/
 ## 협업 규칙
 
 이슈, 브랜치, 커밋, PR 컨벤션은 [CONTRIBUTING.md](./CONTRIBUTING.md)를 참고해 주세요.
+
+## 릴리스 알림
+
+`main`에 커밋이 반영되면 GitHub Actions가 Discord에 커밋과 실행 링크를 알립니다. 이 알림은 Vercel 배포 성공 여부를 확인하지 않습니다. 저장소의 **Settings → Secrets and variables → Actions**에 백엔드 배포 알림과 같은 채널의 웹훅 URL을 `DEPLOY_DISCORD_WEBHOOK_URL` secret으로 등록하세요. 비밀이 없으면 알림을 건너뛰며, 전송 실패는 경고로 표시합니다. GitHub Actions secret은 등록 후 값을 다시 읽을 수 없으므로 기존 값이 없다면 채널 관리자에게 새 웹훅을 받아야 합니다.
