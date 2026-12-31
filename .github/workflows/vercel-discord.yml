@@ -30,12 +30,12 @@ jobs:
             exit 1
           fi
           case "$EVENT_TYPE" in
-            vercel.deployment.success) title='✅ 프론트엔드 프로덕션 배포 성공' ;;
-            vercel.deployment.error|vercel.deployment.failed) title='❌ 프론트엔드 프로덕션 배포 실패' ;;
+            vercel.deployment.success) link='https://www.korusrag.me/'; title='✅ 프론트엔드 프로덕션 배포 성공' ;;
+            vercel.deployment.error|vercel.deployment.failed) link="$DEPLOYMENT_URL"; title='❌ 프론트엔드 프로덕션 배포 실패' ;;
             *) echo '::error::지원하지 않는 이벤트입니다.'; exit 1 ;;
           esac
           message="$(printf '%s\n브랜치: main\n커밋: %.40s\n배포 ID: %.100s\n배포: %.500s\n상세: %.100s\n실행: %s' \
-            "$title" "$COMMIT_SHA" "$DEPLOYMENT_ID" "$DEPLOYMENT_URL" "$FAILURE_DETAIL" "$RUN_URL")"
+            "$title" "$COMMIT_SHA" "$DEPLOYMENT_ID" "$link" "$FAILURE_DETAIL" "$RUN_URL")"
           payload="$(jq -n --arg content "$message" '{content: $content, allowed_mentions: {parse: []}}')"
           if ! curl -fsS --max-time 10 -H 'Content-Type: application/json' -d "$payload" "$WEBHOOK_URL" >/dev/null 2>&1; then
             echo '::error::Discord 알림 전송에 실패했습니다.'
