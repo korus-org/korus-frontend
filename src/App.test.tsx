@@ -9,6 +9,11 @@ describe('App', () => {
     expect(screen.getByRole('main', { name: 'KORUS' })).toBeInTheDocument();
   });
 
+  it('첫 화면에 시연 페이지를 표시한다', () => {
+    render(<App />);
+    expect(screen.getByTitle('KORUS 규정 AI 도우미 시연')).toHaveAttribute('src', '/demo.html');
+  });
+
   it('기본 API 주소가 설정되어 있다', () => {
     expect(API_BASE_URL).toBeTruthy();
   });
