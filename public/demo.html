@@ -97,7 +97,19 @@ a{color:var(--link)}input::placeholder{color:var(--mute);opacity:1}
 @media (prefers-reduced-motion:reduce){.kb-btn,.kb-btn::before,.kb-line::after,.kb-logo path,.kb-label{animation:none!important;transition:none!important}}
 
 .fitin svg[aria-label="KORUS"]{translate:var(--kx,0) var(--ky,0)}.fitin button[aria-label$="바꾸기"]{translate:calc(-1*var(--kx,0px)) var(--ky,0)}
-.fit{position:fixed;inset:0;overflow:hidden}.toast{position:fixed;left:50%;bottom:34px;z-index:30;transform:translateX(-50%);box-sizing:border-box;max-width:calc(100vw - 32px);padding:13px 20px;border-radius:12px;background:#1b2333;color:#fff;font:500 15px/1.5 Inter,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.28);animation:tin .25s ease-out}@keyframes tin{from{opacity:0;transform:translate(-50%,10px)}}
+.fit{position:fixed;inset:0;overflow:hidden}
+@media (max-width:1100px){
+.fit{overflow:auto}
+.fitin{position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:auto!important;transform:none!important}
+.fitin .wave{width:100%!important;height:auto!important;min-height:100dvh;overflow:visible!important}
+.fitin .wave canvas{width:100%!important;height:100%!important}
+.fitin .wave>svg[aria-label="KORUS"]{left:16px!important;top:16px!important;translate:none}
+.fitin .wave>button[aria-label$="바꾸기"]{translate:none;z-index:1}
+.fitin .wave main{position:relative!important;left:auto!important;top:auto!important;box-sizing:border-box;width:100%!important;min-height:100dvh;padding:100px 16px 40px;justify-content:center!important;align-items:center!important}
+.fitin .wave main>section:first-child{display:none}
+.fitin .wave main>section[aria-labelledby="lt"]{width:100%!important;max-width:432px}
+}
+.toast{position:fixed;left:50%;bottom:34px;z-index:30;transform:translateX(-50%);box-sizing:border-box;max-width:calc(100vw - 32px);padding:13px 20px;border-radius:12px;background:#1b2333;color:#fff;font:500 15px/1.5 Inter,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.28);animation:tin .25s ease-out}@keyframes tin{from{opacity:0;transform:translate(-50%,10px)}}
 </style>
 </head>
 <body>
@@ -782,7 +794,7 @@ fit = () => { const W = innerWidth, H = innerHeight, a = W / 1440, b = H / 840, 
 this.setState({ s: { position: 'absolute', left: 0, top: 0, width: 1440, height: 840, transformOrigin: '0 0', transform: `translate(${(W - 1440 * k) / 2}px, ${(H - 840 * k) / 2}px) scale(${k})`, '--kx': Math.max(0, (1440 - W / k) / 2) + 'px', '--ky': Math.max(0, (840 - H / k) / 2) + 'px' } }); };
 componentDidMount() { this.fit(); addEventListener('resize', this.fit); }
 componentWillUnmount() { removeEventListener('resize', this.fit); }
-render() { return h('div', { className: 'fit', style: { background: this.props.app.dark ? '#0d1228' : '#dbe7ff' } }, h('div', { className: 'fitin', style: this.state.s || {} }, h(Login, { app: this.props.app }))); }
+render() { return h('div', { className: 'fit', style: { background: this.props.app.dark ? '#0d1228 var(--w2) center / cover no-repeat' : '#dbe7ff var(--w1) center / cover no-repeat' } }, h('div', { className: 'fitin', style: this.state.s || {} }, h(Login, { app: this.props.app }))); }
 }
 const store = { get() { try { return localStorage.getItem('korus-demo-dark') === '1'; } catch (e) { return false; } }, set(d) { try { localStorage.setItem('korus-demo-dark', d ? '1' : '0'); } catch (e) {} } };
 const NOTICES = [['핵심 규정 M-00 배포 완료, 나머지 6개는 배포 예정', '12월 16일 · 품질책임자(정) · 예시'], ['평가셋 핵심 20문항 검토 진행 중', '12월 15일 · 평가 담당 · 예시'], ['버전 1 시연 계정 7개 발급', '12월 14일 · 시스템 관리자 · 예시']].map(([t, s]) => ({ t, s }));

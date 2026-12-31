@@ -1,0 +1,43 @@
+name: Vercel 프로덕션 배포 알림
+
+on:
+  repository_dispatch:
+    types: [vercel.deployment.success, vercel.deployment.error, vercel.deployment.failed]
+
+permissions: {}
+
+jobs:
+  notify:
+    if: >-
+      github.event.client_payload.environment == 'production' &&
+      github.event.client_payload.git.ref == 'main' &&
+      github.event.client_payload.project.name == 'korus-frontend'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Discord에 배포 결과 전송
+        env:
+          WEBHOOK_URL: ${{ secrets.DEPLOY_DISCORD_WEBHOOK_URL }}
+          EVENT_TYPE: ${{ github.event.action }}
+          DEPLOYMENT_ID: ${{ github.event.client_payload.id }}
+          DEPLOYMENT_URL: ${{ github.event.client_payload.url }}
+          COMMIT_SHA: ${{ github.event.client_payload.git.sha }}
+          FAILURE_DETAIL: ${{ github.event.client_payload.state.detail }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [[ -z "$WEBHOOK_URL" ]]; then
+            echo '::error::DEPLOY_DISCORD_WEBHOOK_URL secret이 없습니다.'
+            exit 1
+          fi
+          case "$EVENT_TYPE" in
+            vercel.deployment.success) link='https://www.korusrag.me/'; title='✅ 프론트엔드 프로덕션 배포 성공' ;;
+            vercel.deployment.error|vercel.deployment.failed) link="$DEPLOYMENT_URL"; title='❌ 프론트엔드 프로덕션 배포 실패' ;;
+            *) echo '::error::지원하지 않는 이벤트입니다.'; exit 1 ;;
+          esac
+          message="$(printf '%s\n브랜치: main\n커밋: %.40s\n배포 ID: %.100s\n배포: %.500s\n상세: %.100s\n실행: %s' \
+            "$title" "$COMMIT_SHA" "$DEPLOYMENT_ID" "$link" "$FAILURE_DETAIL" "$RUN_URL")"
+          payload="$(jq -n --arg content "$message" '{content: $content, allowed_mentions: {parse: []}}')"
+          if ! curl -fsS --max-time 10 -H 'Content-Type: application/json' -d "$payload" "$WEBHOOK_URL" >/dev/null 2>&1; then
+            echo '::error::Discord 알림 전송에 실패했습니다.'
+            exit 1
+          fi
