@@ -6,12 +6,7 @@ export function HomePage() {
     <main aria-label="KORUS" className="flex h-dvh flex-col bg-[#f5f8ff]">
       <header className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-200/80 bg-white/95 px-3 py-2 pt-[max(0.5rem,env(safe-area-inset-top))] backdrop-blur">
         <div className="flex min-w-0 items-center gap-2">
-          <span
-            aria-hidden="true"
-            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#2456e0] text-xs font-bold text-white"
-          >
-            K
-          </span>
+          <img src="/favicon.ico" alt="" className="h-5 w-5 shrink-0" />
           <span className="truncate text-xs font-semibold text-slate-700 sm:text-sm">
             KORUS 시연
           </span>
