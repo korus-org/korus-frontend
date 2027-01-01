@@ -74,18 +74,33 @@ npm run dev
 
 ```text
 public/
-└── demo.html         # 첫 화면에 표시하는 시연 페이지 (백엔드 미사용)
+└── fonts/             # Montserrat, Inter, Noto Sans KR 웹폰트
 src/
+├── assets/            # 배경 웨이브 이미지 (라이트/다크)
+├── components/
+│   ├── AppShell.tsx   # 공통 상단 헤더·좌측 고정 메뉴·하단 상태바
+│   ├── Icons.tsx      # KORUS 로고 및 스트로크 아이콘
+│   └── WaveCanvas.tsx # 로그인 화면 WebGL/Canvas 배경 모션
+├── context/
+│   ├── demoAppContext.ts  # 시연 앱 컨텍스트 및 훅
+│   └── DemoAppProvider.tsx # 시연 상태(인증·테마·세션·대화·토스트) 관리
+├── data/
+│   ├── demoCalendar.ts    # 주기 업무 캘린더 예시 데이터
+│   └── demoRegulations.ts # 규정 질의응답 예시 데이터 및 모의 응답 엔진
 ├── lib/
 │   ├── api.ts         # Axios 인스턴스(VITE_API_BASE_URL) 및 QueryClient 설정
 │   └── api.test.ts    # 요청 데이터 형식 테스트
 ├── pages/
-│   └── HomePage.tsx   # 첫 화면. 지금은 public/demo.html을 표시
+│   ├── LoginPage.tsx  # 로그인 화면
+│   ├── HomePage.tsx   # 주기 업무 캘린더 및 플로팅 규정 AI 챗봇
+│   └── ChatPage.tsx   # 규정 질의응답 및 근거 원문 뷰어
+├── styles/
+│   └── korus.css      # 라이트/다크 테마 및 화면 전용 스타일
 ├── test/
 │   └── setup.ts       # Vitest + jest-dom 테스트 초기화
 ├── App.tsx            # QueryClientProvider 및 라우터 엔트리
-├── App.test.tsx       # 기본 렌더링 테스트
-├── index.css          # Tailwind CSS 엔트리
+├── App.test.tsx       # 기본 렌더링 및 네비게이션 테스트
+├── index.css          # Tailwind CSS 및 스타일 엔트리
 ├── main.tsx           # React DOM 마운트
 └── vite-env.d.ts      # Vite 환경변수 타입 선언
 ```
@@ -94,9 +109,7 @@ src/
 
 ## 시연 페이지
 
-첫 화면은 실제 화면을 완성할 때까지 `public/demo.html`을 보여 줍니다. 백엔드를 호출하지 않으며 기관, 계정, 규정 문구와 날짜는 모두 예시입니다. `vercel.json`의 `X-Robots-Tag: noindex`로 검색 결과에 나오지 않게 합니다.
-
-실제 화면으로 바꿀 때는 `public/demo.html`과 `HomePage.tsx`의 `iframe`을 지우고, 서비스를 공개할 때 `noindex` 설정도 지웁니다.
+현재 화면은 React 컴포넌트로 구현된 시연 버전입니다. 백엔드를 호출하지 않으며 기관, 계정, 규정 문구와 날짜는 모두 예시입니다. `vercel.json`의 `X-Robots-Tag: noindex`로 검색 결과에 나오지 않게 합니다. 서비스를 공개할 때 `noindex` 설정을 지웁니다.
 
 ## 협업 규칙
 
