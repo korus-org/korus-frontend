@@ -14,6 +14,14 @@ describe('App', () => {
     expect(screen.getByTitle('KORUS 규정 AI 도우미 시연')).toHaveAttribute('src', '/demo.html');
   });
 
+  it('첫 화면에서 카메라 테스트 화면으로 이동하는 링크를 제공한다', () => {
+    render(<App />);
+    expect(screen.getByRole('link', { name: /카메라 테스트/ })).toHaveAttribute(
+      'href',
+      '/camera-test',
+    );
+  });
+
   it('기본 API 주소가 설정되어 있다', () => {
     expect(API_BASE_URL).toBeTruthy();
   });
