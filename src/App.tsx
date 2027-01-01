@@ -5,6 +5,7 @@ import { DemoAppProvider } from '@/context/DemoAppProvider';
 import { useDemoApp } from '@/context/demoAppContext';
 import { queryClient } from '@/lib/api';
 import { ChatPage } from '@/pages/ChatPage';
+import { CameraTestPage } from '@/pages/CameraTestPage';
 import { HomePage } from '@/pages/HomePage';
 import { LoginPage } from '@/pages/LoginPage';
 
@@ -26,6 +27,7 @@ function AppRoutes() {
         <Route path="/" element={<HomePage />} />
         <Route path="/chat" element={<ChatPage />} />
       </Route>
+      <Route path="/camera-test" element={<CameraTestPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

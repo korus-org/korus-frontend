@@ -1,10 +1,11 @@
 import { useEffect, useRef, type MouseEvent } from 'react';
-import { Outlet, useLocation } from 'react-router';
+import { Outlet, useLocation, useNavigate } from 'react-router';
 import { KorusLogo, StrokeIcon } from '@/components/Icons';
 import { useDemoApp } from '@/context/demoAppContext';
 
 export function AppShell() {
   const location = useLocation();
+  const navigate = useNavigate();
   const activeNav =
     location.pathname === '/' ? 'home' : location.pathname === '/chat' ? 'chat' : '';
   const {
@@ -245,6 +246,14 @@ export function AppShell() {
               >
                 <StrokeIcon d="M4 5h16v11H9l-5 4z" />
                 <span>규정 질의응답</span>
+              </a>
+              <a
+                href="/camera-test"
+                title="카메라 테스트"
+                onClick={handleLink(() => navigate('/camera-test'))}
+              >
+                <StrokeIcon d="M4 7h3l2-2h6l2 2h3v12H4zM12 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
+                <span>카메라 테스트</span>
               </a>
               <a
                 href="#docs"

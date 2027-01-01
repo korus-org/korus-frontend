@@ -31,6 +31,18 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: '주기 업무 캘린더' })).toBeInTheDocument();
   });
 
+  it('로그인 후 카메라 테스트 화면으로 이동할 수 있다', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: '로그인' }));
+    const cameraLink = screen.getByRole('link', { name: '카메라 테스트' });
+    expect(cameraLink).toHaveAttribute('href', '/camera-test');
+    await user.click(cameraLink);
+
+    expect(screen.getByRole('heading', { name: '카메라 테스트 (임시 저장)' })).toBeInTheDocument();
+  });
+
   it('좌측 업무 메뉴를 접고 펼칠 수 있다', async () => {
     const user = userEvent.setup();
     render(<App />);
